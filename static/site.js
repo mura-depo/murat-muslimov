@@ -59,7 +59,11 @@ function nextSaturday(now) {
   let delta = (RECEPTION.day - now.weekday + 7) % 7;
   const [endHour, endMinute] = RECEPTION.end.split(':').map(Number);
   if (delta === 0 && (now.hour > endHour || (now.hour === endHour && now.minute >= endMinute))) delta = 7;
-  return shiftDate(now.year, now.month, now.day, delta);
+  const date = shiftDate(now.year, now.month, now.day, delta);
+  if (date.year === 2026 && date.month === 12 && date.day === 19) {
+    return shiftDate(date.year, date.month, date.day, 7);
+  }
+  return date;
 }
 
 function receptionHtml(full) {
