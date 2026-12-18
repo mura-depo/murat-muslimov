@@ -17,12 +17,12 @@ document.querySelector('[data-print]')?.addEventListener('click', () => window.p
 
 const RECEPTION = {
   title: 'Свободная суббота.',
-  payment: 'Оплата предполагается; размер оплаты вы определяете самостоятельно после встречи.',
+  payment: 'Размер оплаты вы определяете самостоятельно после встречи.',
   announcement: 'Дата и время приёма могут меняться. Каждую пятницу в своём Telegram-канале я сообщаю о предстоящем приёме, его переносе или отмене. Актуальное расписание также доступно на этой странице.',
   channel: 'https://t.me/MMuratPSY',
   day: 5,
-  start: '18:00',
-  end: '21:00'
+  start: '19:00',
+  end: '22:00'
 };
 const DAYS = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
 const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -66,12 +66,11 @@ function receptionHtml(full) {
   const now = tashkentNow();
   const date = nextSaturday(now);
   const label = `${DAYS[RECEPTION.day]}, ${date.day} ${MONTHS[date.month - 1]} ${date.year}`;
-  const status = `Ожидается подтверждение${full ? ' · уточнение в пятницу' : ''}`;
   const action = full
     ? '<button class="btn" disabled>Войти в приёмную</button>'
     : '<a class="btn" href="/contacts">Условия свободного приёма <span aria-hidden="true">↗</span></a>';
   const note = full ? '<p class="subtle" style="margin-top:15px">Подключение через зал ожидания Zoom. Продолжительность встречи определяется индивидуально.</p>' : '';
-  return `<div class="reception"><div class="eyebrow">Еженедельный онлайн-приём</div><h2>${RECEPTION.title}</h2><div class="subtle">Ожидается подтверждение</div><div class="subtle" style="margin-bottom:6px">${label}</div><div class="time">${RECEPTION.start} — ${RECEPTION.end}</div><div class="subtle">Ташкентское время</div><div class="rule"></div><p style="font:23px/1.45 var(--serif)">Вход свободный.<br>Оплата свободная.</p><p>${RECEPTION.payment}</p><p>Индивидуальные встречи без предварительной записи.</p><p class="subtle">${RECEPTION.announcement}</p><div class="status" role="status"><span class="dot"></span>${status}</div>${action}<div><a class="btn" href="${RECEPTION.channel}" target="_blank" rel="noopener noreferrer">Объявления в Telegram ↗</a></div>${note}</div>`;
+  return `<div class="reception"><div class="eyebrow">Еженедельный онлайн-приём</div><h2>${RECEPTION.title}</h2><div class="subtle" style="margin-bottom:6px">${label}</div><div class="time">${RECEPTION.start} — ${RECEPTION.end}</div><div class="subtle">Ташкентское время (17:00–20:00 по МСК)</div><div class="rule"></div><p style="font:23px/1.45 var(--serif)">Вход свободный.</p><p>${RECEPTION.payment}</p><p>Индивидуальные встречи без предварительной записи.</p><p class="subtle">${RECEPTION.announcement}</p>${action}<div><a class="btn" href="${RECEPTION.channel}" target="_blank" rel="noopener noreferrer">Объявления в Telegram ↗</a></div>${note}</div>`;
 }
 
 function paintReception() {
