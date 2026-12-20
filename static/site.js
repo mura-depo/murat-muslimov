@@ -71,7 +71,7 @@ function receptionHtml(full) {
   const date = nextSaturday(now);
   const label = `${DAYS[RECEPTION.day]}, ${date.day} ${MONTHS[date.month - 1]} ${date.year}`;
   const action = full
-    ? '<button class="btn" disabled>Войти в приёмную</button>'
+    ? '<a class="btn" href="https://us06web.zoom.us/j/87648171801?pwd=U9yJwFGxZCDhdPWbYRtZ4lGahD4PWB.1" target="_blank" rel="noopener noreferrer">Войти в приёмную</a>'
     : '<a class="btn" href="/contacts">Условия свободного приёма <span aria-hidden="true">↗</span></a>';
   const note = full ? '<p class="subtle" style="margin-top:15px">Подключение через зал ожидания Zoom.</p>' : '';
   return `<div class="reception"><div class="eyebrow">Еженедельный онлайн-приём</div><h2>${RECEPTION.title}</h2><div class="subtle" style="margin-bottom:6px">${label}</div><div class="time">${RECEPTION.start} — ${RECEPTION.end}</div><div class="subtle">Ташкентское время (17:00–20:00 по МСК)</div><div class="rule"></div><p style="font:23px/1.45 var(--serif)">Вход свободный.</p><p>${RECEPTION.payment}</p><p>Индивидуальные встречи без предварительной записи.</p><p class="subtle">${RECEPTION.announcement}</p>${action}<div><a class="btn" href="${RECEPTION.channel}" target="_blank" rel="noopener noreferrer">Объявления в Telegram ↗</a></div>${note}</div>`;
